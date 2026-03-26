@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAHDINAN SYSTEM - PUBG Tournament Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+        }
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(20, 20, 30, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .neon-gold {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ffd700, #ff6b35, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .input-field {
+            background: rgba(30, 30, 40, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s;
+        }
+        .input-field:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            outline: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            color: #0a0a0f;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #ef4444;
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .upload-area {
+            border: 2px dashed rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+            background: rgba(255, 215, 0, 0.05);
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.15);
+        }
+        .upload-optional {
+            border-style: dashed;
+            border-color: rgba(100, 100, 100, 0.5);
+            background: rgba(50, 50, 50, 0.3);
+        }
+        .upload-optional:hover {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 4px;
+        }
+        
+        /* 10 Special Result Styles */
+        .style-classic {
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        .style-neon {
+            background: #000;
+            border: 3px solid #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.4), inset 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+        .style-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            color: #000 !important;
+            border: 3px solid #b8860b;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+        .style-cyber {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+        .style-royal {
+            background: linear-gradient(135deg, #2d0a31 0%, #4a0e4e 50%, #813b81 100%);
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+        .style-matrix {
+            background: #000;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        .style-sunset {
+            background: linear-gradient(135deg, #ff512f 0%, #dd2476 50%, #ff6b6b 100%);
+            border: 2px solid #ffed4e;
+            box-shadow: 0 0 30px rgba(255, 100, 100, 0.4);
+        }
+        .style-ocean {
+            background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+            border: 2px solid #00d2ff;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.4);
+        }
+        .style-lava {
+            background: linear-gradient(135deg, #1a0000 0%, #4a0000 50%, #ff4500 100%);
+            border: 2px solid #ff6347;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.4);
+        }
+        .style-ice {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 50%, #e0e7ff 100%);
+            color: #1a1a2e !important;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .style-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .style-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: #fff;
+        }
+        .style-btn.active {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            transform: scale(1.15);
+        }
+        .style-btn::after {
+            content: attr(data-num);
+            position: absolute;
+            bottom: 2px;
+            right: 5px;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 3px black;
+        }
+        
+        .team-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        .team-logo-placeholder {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #333, #555);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+        }
+        .result-team-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid currentColor;
+        }
+        .result-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            border: 2px dashed currentColor;
+            opacity: 0.5;
+        }
+        .top3-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid currentColor;
+            box-shadow: 0 0 30px currentColor;
+        }
+        .top3-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #444, #666);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 4px dashed currentColor;
+            opacity: 0.6;
+        }
+        .auto-calc {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.5);
+        }
+        .skip-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .skip-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        /* BAHDINAN Logo in Results */
+        .bahdinan-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffd700, #ff6b35, #ffed4e);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 32px;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            border: 3px solid #fff;
+        }
+        
+        /* Library Styles */
+        .library-item {
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .library-item:hover {
+            transform: translateX(10px);
+            border-color: #ffd700;
+        }
+        .saved-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900">
+
+    <!-- Header - BAHDINAN SYSTEM -->
+    <header class="fixed top-0 w-full z-50 glass-panel border-b-2 border-yellow-500/50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 rounded-xl flex items-center justify-center text-black font-bold text-2xl orbitron shadow-lg shadow-yellow-500/30">
+                    BS
+                </div>
+                <div>
+                    <h1 class="text-4xl font-black orbitron gradient-text neon-gold tracking-wider uppercase">BAHDINAN SYSTEM</h1>
+                    <p class="text-sm text-yellow-500/80 tracking-[0.3em] uppercase font-semibold">Professional PUBG Tournament Manager</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="showLibrary()" class="btn-secondary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                    📚 Library (<span id="libraryCount">0</span>)
+                </button>
+                <div class="text-right">
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Version</div>
+                    <div class="text-xl font-bold orbitron text-yellow-400">3.0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 pt-28 pb-24">
+        
+        <!-- Setup Section -->
+        <section id="setupSection" class="slide-in mb-8">
+            <div class="glass-panel rounded-2xl p-8 mb-6 border border-yellow-500/30">
+                <h2 class="text-3xl font-bold orbitron text-yellow-400 mb-8 flex items-center gap-3">
+                    <span class="text-4xl">⚙️</span> Tournament Configuration
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="space-y-2">
+                        <label class="block text-yellow-500 font-semibold uppercase tracking-wider text-sm">Tournament Name</label>
+                        <input type="text" id="tournamentName" class="input-field w-full px-4 py-3 rounded-lg text-white font-semibold" value="BAHDINAN PUBG CHAMPIONSHIP">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-yellow-500 font-semibold uppercase tracking-wider text-sm">Points Per Kill</label>
+                        <input type="number" id="pointsPerKill" class="input-field w-full px-4 py-3 rounded-lg text-white font-bold text-center" value="1" min="0" onchange="updatePointPreview()">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-yellow-500 font-semibold uppercase tracking-wider text-sm">Number of Games</label>
+                        <input type="number" id="numGames" class="input-field w-full px-4 py-3 rounded-lg text-white font-bold text-center" value="4" min="1" max="10">
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-yellow-500 font-semibold uppercase tracking-wider text-sm mb-4">Placement Points System (Auto-Calculate)</label>
+                    <div class="grid grid-cols-8 md:grid-cols-16 gap-2" id="placementPoints">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div class="mt-4 p-4 bg-yellow-500/10 rounded-lg border border-yellow-500/30">
+                        <p class="text-yellow-400 text-center font-semibold">
+                            💡 Total Points = Placement Points + (Kills × <span id="previewKillPts">1</span>)
+                        </p>
+                    </div>
+                </div>
+
+                <button onclick="startSetup()" class="btn-primary w-full py-5 rounded-xl text-xl orbitron tracking-widest uppercase shadow-lg shadow-yellow-500/20">
+                    Initialize Tournament →
+                </button>
+            </div>
+        </section>
+
+        <!-- Teams Section - Photo Optional -->
+        <section id="teamsSection" class="hidden slide-in">
+            <div class="glass-panel rounded-2xl p-6 mb-6 border border-yellow-500/30">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                    <div>
+                        <h2 class="text-3xl font-bold orbitron text-yellow-400 flex items-center gap-3">
+                            <span class="text-4xl">👥</span> Team Registration
+                        </h2>
+                        <p class="text-gray-400 mt-2">Add teams - Photos are optional (click skip if no photo)</p>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold orbitron text-yellow-400" id="teamCount">0</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">Teams</div>
+                        </div>
+                        <button onclick="openAddTeamModal()" class="btn-primary px-8 py-4 rounded-xl font-bold text-2xl shadow-lg shadow-yellow-500/30 hover:scale-110 transition-transform">
+                            + Add Team
+                        </button>
+                    </div>
+                </div>
+
+                <div id="teamsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[55vh] overflow-y-auto custom-scrollbar p-2">
+                    <!-- Teams added here -->
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="startGames()" class="btn-primary px-10 py-5 rounded-xl text-xl orbitron uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed" id="startBtn" disabled>
+                        🎮 Start Tournament →
+                    </button>
+                    <p class="text-gray-500 text-sm mt-2">Add at least 2 teams to start</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Team Modal - Photo Optional -->
+        <div id="teamModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+            <div class="glass-panel rounded-2xl p-8 max-w-md w-full border-2 border-yellow-500/50 shadow-2xl shadow-yellow-500/20">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold orbitron text-yellow-400">Add New Team</h3>
+                    <button onclick="closeTeamModal()" class="text-3xl hover:text-red-400 transition-colors">&times;</button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Team Name -->
+                    <div>
+                        <label class="block text-yellow-500/80 mb-2 font-semibold uppercase text-sm">Team Name *</label>
+                        <input type="text" id="modalTeamName" class="input-field w-full px-4 py-3 rounded-lg text-white text-lg font-semibold" placeholder="Enter team name..." autofocus>
+                    </div>
+
+                    <!-- Photo Upload - Optional -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-yellow-500/80 font-semibold uppercase text-sm">Team Photo</label>
+                            <button onclick="skipPhoto()" class="skip-btn">Skip Photo →</button>
+                        </div>
+                        <div id="uploadArea" class="upload-area upload-optional rounded-xl p-6 text-center cursor-pointer" onclick="document.getElementById('fileInput').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                            <input type="file" id="fileInput" class="hidden" accept="image/*" onchange="handleFileSelect(event)">
+                            <div class="text-4xl mb-2">📷</div>
+                            <p class="text-base font-semibold text-gray-400 mb-1">Upload Photo (Optional)</p>
+                            <p class="text-xs text-gray-600">Click, drag, or skip this step</p>
+                        </div>
+                        
+                        <!-- Preview -->
+                        <div id="uploadPreview" class="hidden mt-4 text-center">
+                            <div class="relative inline-block">
+                                <img id="previewImage" class="w-32 h-32 rounded-xl object-cover border-2 border-yellow-500 shadow-lg">
+                                <button onclick="clearPhoto()" class="absolute -top-2 -right-2 bg-red-500 text-white w-8 h-8 rounded-full hover:bg-red-600 flex items-center justify-center font-bold shadow-lg">×</button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Photo uploaded (optional)</p>
+                        </div>
+                    </div>
+
+                    <button onclick="saveTeam()" class="btn-primary w-full py-4 rounded-xl text-lg font-bold uppercase tracking-wider shadow-lg shadow-yellow-500/30">
+                        ✅ Add Team
+                    </button>
+                    <p class="text-center text-xs text-gray-500">Click "Add Team" even without photo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <section id="gamesSection" class="hidden slide-in">
+            <div class="glass-panel rounded-2xl p-6 mb-6 border border-yellow-500/30">
+                <!-- Game Tabs -->
+                <div class="flex flex-wrap gap-2 mb-6" id="gameTabs">
+                    <!-- Generated -->
+                </div>
+
+                <div class="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 id="currentGameTitle" class="text-3xl font-bold orbitron text-yellow-400 mb-2">Game 1</h2>
+                        <div class="flex items-center gap-4">
+                            <input type="text" id="gameMapName" class="input-field px-4 py-2 rounded-lg text-sm w-48" placeholder="Map Name">
+                            <span class="text-gray-500 text-sm">Auto-calculation: ON ✓</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm text-gray-400">Current Game</div>
+                        <div class="text-2xl font-bold orbitron text-yellow-400" id="gameCounter">1 / 4</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto custom-scrollbar rounded-lg border border-gray-800">
+                    <table class="w-full">
+                        <thead class="bg-gray-900/80 sticky top-0">
+                            <tr class="text-left">
+                                <th class="py-4 px-4 text-yellow-500 font-bold">TEAM</th>
+                                <th class="py-4 px-2 text-yellow-500 font-bold text-center w-24">PLACE</th>
+                                <th class="py-4 px-2 text-yellow-500 font-bold text-center w-24">KILLS</th>
+                                <th class="py-4 px-2 text-cyan-400 font-bold text-center w-24">PLACE PTS</th>
+                                <th class="py-4 px-2 text-green-400 font-bold text-center w-24">KILL PTS</th>
+                                <th class="py-4 px-2 text-yellow-400 font-bold text-center w-24">TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gameTable" class="divide-y divide-gray-800">
+                            <!-- Generated -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center">
+                    <button onclick="prevGame()" class="btn-secondary px-6 py-3 rounded-lg font-bold" id="prevBtn">← BACK</button>
+                    <button onclick="saveGame()" class="btn-primary px-8 py-4 rounded-xl text-lg font-bold uppercase tracking-wider shadow-lg shadow-yellow-500/30">
+                        💾 SAVE & NEXT →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section with 10 Styles -->
+        <section id="resultsSection" class="hidden slide-in">
+            <!-- Auto-save notification -->
+            <div id="autoSaveNotice" class="mb-4 p-4 bg-green-500/20 border border-green-500/50 rounded-xl text-center hidden">
+                <span class="text-green-400 font-bold text-lg">✓ Auto-saved to Library!</span>
+            </div>
+
+            <!-- Style Selector -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold orbitron text-yellow-400 mb-4 text-center uppercase tracking-wider">🎨 Choose Result Style</h2>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="changeStyle(1)" class="style-btn active style-classic" data-num="1" title="Classic Gold"></button>
+                    <button onclick="changeStyle(2)" class="style-btn style-neon" data-num="2" title="Neon Green"></button>
+                    <button onclick="changeStyle(3)" class="style-btn style-gold" data-num="3" title="Pure Gold"></button>
+                    <button onclick="changeStyle(4)" class="style-btn style-cyber" data-num="4" title="Cyber Blue"></button>
+                    <button onclick="changeStyle(5)" class="style-btn style-royal" data-num="5" title="Royal Purple"></button>
+                    <button onclick="changeStyle(6)" class="style-btn style-matrix" data-num="6" title="Matrix"></button>
+                    <button onclick="changeStyle(7)" class="style-btn style-sunset" data-num="7" title="Sunset"></button>
+                    <button onclick="changeStyle(8)" class="style-btn style-ocean" data-num="8" title="Ocean"></button>
+                    <button onclick="changeStyle(9)" class="style-btn style-lava" data-num="9" title="Lava"></button>
+                    <button onclick="changeStyle(10)" class="style-btn style-ice" data-num="10" title="Ice"></button>
+                </div>
+            </div>
+
+            <!-- Result Display -->
+            <div id="resultContainer" class="style-classic rounded-2xl p-8 mb-8 transition-all duration-500 relative overflow-hidden">
+                <!-- BAHDINAN Logo at Top -->
+                <div class="flex justify-center mb-6">
+                    <div class="bahdinan-logo">
+                        BS
+                    </div>
+                </div>
+                
+                <!-- Title Section -->
+                <div class="text-center mb-8 relative z-10">
+                    <h2 id="resultTitle" class="text-5xl font-black orbitron mb-2 uppercase tracking-wider gradient-text neon-gold">BAHDINAN CHAMPIONSHIP</h2>
+                    <p id="resultSubtitle" class="text-xl opacity-80 font-semibold tracking-widest uppercase">Final Tournament Results</p>
+                    <div class="mt-4 flex justify-center gap-2 flex-wrap" id="gameTags">
+                        <!-- Game tags -->
+                    </div>
+                </div>
+
+                <!-- Top 3 Podium -->
+                <div id="podiumSection" class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Generated -->
+                </div>
+
+                <!-- Full Results Table -->
+                <div class="overflow-x-auto relative z-10">
+                    <table class="w-full" id="resultsTable">
+                        <thead>
+                            <tr class="border-b-2 border-current border-opacity-30">
+                                <th class="py-3 text-left pl-4 font-bold">RANK</th>
+                                <th class="py-3 text-left font-bold">TEAM</th>
+                                <th class="py-3 text-center font-bold w-20">PHOTO</th>
+                                <!-- Dynamic game columns -->
+                                <th class="game-col py-3 text-center font-bold">G1</th>
+                                <th class="game-col py-3 text-center font-bold">G2</th>
+                                <th class="game-col py-3 text-center font-bold">G3</th>
+                                <th class="game-col py-3 text-center font-bold">G4</th>
+                                <th class="game-col py-3 text-center font-bold">G5</th>
+                                <th class="game-col py-3 text-center font-bold">G6</th>
+                                <th class="game-col py-3 text-center font-bold">G7</th>
+                                <th class="game-col py-3 text-center font-bold">G8</th>
+                                <th class="game-col py-3 text-center font-bold">G9</th>
+                                <th class="game-col py-3 text-center font-bold">G10</th>
+                                <th class="py-3 text-center font-bold text-xl">TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody" class="divide-y divide-current divide-opacity-20">
+                            <!-- Results -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Footer in Result -->
+                <div class="mt-8 pt-4 border-t border-current border-opacity-30 text-center relative z-10">
+                    <p class="text-sm font-bold tracking-[0.5em] uppercase opacity-60">
+                        BAHDINAN SYSTEM <span class="mx-2">|</span> DEV <span class="text-yellow-400 font-bold orbitron">HIWA</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-center gap-4 flex-wrap">
+                <button onclick="saveToLibraryManual()" class="btn-primary px-8 py-3 rounded-lg font-bold uppercase tracking-wider shadow-lg shadow-yellow-500/30">
+                    💾 Save to Library
+                </button>
+                <button onclick="exportCSV()" class="btn-secondary px-8 py-3 rounded-lg font-bold uppercase tracking-wider text-white border-2 border-yellow-500/50 hover:bg-yellow-500/20">
+                    📊 Export CSV
+                </button>
+                <button onclick="printResults()" class="btn-secondary px-8 py-3 rounded-lg font-bold uppercase tracking-wider text-white border-2 border-yellow-500/50 hover:bg-yellow-500/20">
+                    🖨️ Print Results
+                </button>
+                <button onclick="newTournament()" class="btn-secondary px-8 py-3 rounded-lg font-bold uppercase tracking-wider text-green-400 border-2 border-green-500/50 hover:bg-green-500/20">
+                    🆕 New Tournament
+                </button>
+            </div>
+        </section>
+
+        <!-- Library Modal -->
+        <div id="libraryModal" class="fixed inset-0 bg-black/95 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+            <div class="glass-panel rounded-2xl p-6 max-w-4xl w-full max-h-[90vh] overflow-hidden border-2 border-yellow-500/50 shadow-2xl shadow-yellow-500/20 flex flex-col">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-3xl font-bold orbitron text-yellow-400 flex items-center gap-3">
+                        <span class="text-3xl">📚</span> Results Library
+                    </h3>
+                    <button onclick="closeLibrary()" class="text-3xl hover:text-red-400 transition-colors">&times;</button>
+                </div>
+
+                <div id="libraryList" class="flex-1 overflow-y-auto custom-scrollbar space-y-4 p-2">
+                    <!-- Library items -->
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-gray-700 flex justify-between items-center">
+                    <span class="text-gray-400 text-sm" id="libraryTotal">0 tournaments saved</span>
+                    <button onclick="clearLibrary()" class="btn-danger px-4 py-2 rounded-lg text-sm font-bold">Clear All</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer - DEV HIWA -->
+    <footer class="fixed bottom-0 w-full glass-panel border-t-2 border-yellow-500/50 py-4 z-40 bg-black/80">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-xs text-gray-500 uppercase tracking-widest">
+                © 2024 BAHDINAN SYSTEM
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs text-gray-500 uppercase tracking-widest">Developed by</span>
+                <span class="text-lg font-bold orbitron text-yellow-400 tracking-widest uppercase neon-gold">HIWA</span>
+            </div>
+            <div class="text-xs text-gray-500 uppercase tracking-widest">
+                Professional Tournament Software
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize library from localStorage
+        let resultLibrary = JSON.parse(localStorage.getItem('bahdinanResults') || '[]');
+        
+        let tournament = {
+            name: 'BAHDINAN CHAMPIONSHIP',
+            pointsPerKill: 1,
+            placementPoints: [15, 12, 10, 8, 6, 4, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+            teams: [],
+            games: [],
+            currentGame: 0,
+            currentStyle: 1,
+            nextTeamId: 1,
+            tempPhoto: null,
+            photoSkipped: false,
+            savedToLibrary: false
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPlacementInputs();
+            updateLibraryCount();
+        });
+
+        function updateLibraryCount() {
+            document.getElementById('libraryCount').textContent = resultLibrary.length;
+        }
+
+        function renderPlacementInputs() {
+            const container = document.getElementById('placementPoints');
+            container.innerHTML = '';
+            for (let i = 1; i <= 16; i++) {
+                container.innerHTML += `
+                    <div class="flex flex-col">
+                        <label class="text-xs text-gray-500 text-center mb-1 font-bold">#${i}</label>
+                        <input type="number" id="place${i}" value="${tournament.placementPoints[i-1]}" 
+                            class="input-field w-full px-2 py-2 rounded text-center text-sm font-bold text-yellow-400" min="0" onchange="updatePointPreview()">
+                    </div>
+                `;
+            }
+        }
+
+        function updatePointPreview() {
+            const pk = document.getElementById('pointsPerKill').value || 1;
+            document.getElementById('previewKillPts').textContent = pk;
+        }
+
+        function startSetup() {
+            tournament.name = document.getElementById('tournamentName').value;
+            tournament.pointsPerKill = parseInt(document.getElementById('pointsPerKill').value) || 1;
+            const numGames = parseInt(document.getElementById('numGames').value) || 4;
+            
+            for (let i = 1; i <= 16; i++) {
+                tournament.placementPoints[i-1] = parseInt(document.getElementById(`place${i}`).value) || 0;
+            }
+
+            tournament.games = [];
+            for (let i = 0; i < numGames; i++) {
+                tournament.games.push({ name: `Game ${i+1}`, completed: false, mapName: '' });
+            }
+
+            tournament.savedToLibrary = false;
+
+            document.getElementById('setupSection').classList.add('hidden');
+            document.getElementById('teamsSection').classList.remove('hidden');
+            updateTeamDisplay();
+        }
+
+        function openAddTeamModal() {
+            document.getElementById('modalTeamName').value = '';
+            tournament.tempPhoto = null;
+            tournament.photoSkipped = false;
+            document.getElementById('uploadPreview').classList.add('hidden');
+            document.getElementById('uploadArea').classList.remove('hidden');
+            
+            // Reset skip button
+            const skipBtn = document.querySelector('.skip-btn');
+            skipBtn.textContent = 'Skip Photo →';
+            skipBtn.style.background = '';
+            skipBtn.style.color = '';
+            skipBtn.style.borderColor = '';
+            
+            document.getElementById('teamModal').classList.remove('hidden');
+            document.getElementById('modalTeamName').focus();
+        }
+
+        function closeTeamModal() {
+            document.getElementById('teamModal').classList.add('hidden');
+        }
+
+        function skipPhoto() {
+            tournament.photoSkipped = true;
+            tournament.tempPhoto = null;
+            document.getElementById('uploadArea').classList.add('hidden');
+            document.getElementById('uploadPreview').classList.add('hidden');
+            
+            const btn = event.target;
+            btn.textContent = '✓ Photo Skipped';
+            btn.style.background = 'rgba(0, 255, 136, 0.2)';
+            btn.style.color = '#00ff88';
+            btn.style.borderColor = '#00ff88';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            if (e.dataTransfer.files.length) processFile(e.dataTransfer.files[0]);
+        }
+
+        function handleFileSelect(e) {
+            if (e.target.files.length) processFile(e.target.files[0]);
+        }
+
+        function processFile(file) {
+            if (!file.type.startsWith('image/')) return alert('Please upload an image');
+            if (file.size > 2 * 1024 * 1024) return alert('Max 2MB');
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                tournament.tempPhoto = e.target.result;
+                tournament.photoSkipped = false;
+                document.getElementById('previewImage').src = e.target.result;
+                document.getElementById('uploadPreview').classList.remove('hidden');
+                
+                // Reset skip button
+                const skipBtn = document.querySelector('.skip-btn');
+                skipBtn.textContent = 'Skip Photo →';
+                skipBtn.style.background = '';
+                skipBtn.style.color = '';
+                skipBtn.style.borderColor = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearPhoto() {
+            tournament.tempPhoto = null;
+            document.getElementById('uploadPreview').classList.add('hidden');
+            document.getElementById('fileInput').value = '';
+        }
+
+        function saveTeam() {
+            const name = document.getElementById('modalTeamName').value.trim();
+            if (!name) return alert('Enter team name');
+            
+            tournament.teams.push({
+                id: tournament.nextTeamId++,
+                name: name,
+                photo: tournament.tempPhoto,
+                results: tournament.games.map(() => ({ placement: 0, kills: 0, placementPoints: 0, killPoints: 0, total: 0 })),
+                totalPoints: 0,
+                totalKills: 0
+            });
+            
+            closeTeamModal();
+            updateTeamDisplay();
+        }
+
+        function removeTeam(id) {
+            if (!confirm('Delete this team?')) return;
+            tournament.teams = tournament.teams.filter(t => t.id !== id);
+            updateTeamDisplay();
+        }
+
+        function updateTeamDisplay() {
+            const list = document.getElementById('teamsList');
+            const count = document.getElementById('teamCount');
+            const btn = document.getElementById('startBtn');
+            
+            count.textContent = tournament.teams.length;
+            btn.disabled = tournament.teams.length < 2;
+            
+            if (tournament.teams.length === 0) {
+                list.innerHTML = '<div class="col-span-full text-center text-gray-500 py-12 text-lg">No teams yet. Click "Add Team" to start.</div>';
+                return;
+            }
+            
+            list.innerHTML = tournament.teams.map((team, idx) => {
+                const photoDisplay = team.photo 
+                    ? `<img src="${team.photo}" class="team-logo shadow-lg" alt="${team.name}">`
+                    : `<div class="team-logo-placeholder">🏳️</div>`;
+                
+                return `
+                    <div class="glass-panel rounded-xl p-4 flex items-center gap-4 border border-gray-700 hover:border-yellow-500/50 transition-all group">
+                        ${photoDisplay}
+                        <div class="flex-1">
+                            <h3 class="font-bold text-lg text-white">${team.name}</h3>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">
+                                ${team.photo ? '✓ Photo added' : '⚠ No photo'}
+                            </p>
+                        </div>
+                        <button onclick="removeTeam(${team.id})" class="btn-danger px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity font-bold">🗑️</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startGames() {
+            document.getElementById('teamsSection').classList.add('hidden');
+            document.getElementById('gamesSection').classList.remove('hidden');
+            renderGameTabs();
+            loadGame(0);
+        }
+
+        function renderGameTabs() {
+            const tabs = document.getElementById('gameTabs');
+            tabs.innerHTML = tournament.games.map((g, i) => `
+                <button onclick="loadGame(${i})" id="gameTab${i}" 
+                    class="px-4 py-2 rounded-lg font-bold orbitron text-sm border-2 transition-all ${i === 0 ? 'bg-yellow-500/30 border-yellow-500 text-yellow-400' : 'bg-gray-800 border-gray-700 text-gray-400'}">
+                    G${i+1} ${g.completed ? '✓' : ''}
+                </button>
+            `).join('');
+        }
+
+        function loadGame(index) {
+            tournament.currentGame = index;
+            const game = tournament.games[index];
+            
+            tournament.games.forEach((g, i) => {
+                const tab = document.getElementById(`gameTab${i}`);
+                if (i === index) {
+                    tab.className = 'px-4 py-2 rounded-lg font-bold orbitron text-sm border-2 bg-yellow-500/30 border-yellow-500 text-yellow-400 shadow-lg shadow-yellow-500/20';
+                } else if (g.completed) {
+                    tab.className = 'px-4 py-2 rounded-lg font-bold orbitron text-sm border-2 bg-green-500/20 border-green-500 text-green-400';
+                } else {
+                    tab.className = 'px-4 py-2 rounded-lg font-bold orbitron text-sm border-2 bg-gray-800 border-gray-700 text-gray-400';
+                }
+            });
+            
+            document.getElementById('currentGameTitle').textContent = `Game ${index + 1}`;
+            document.getElementById('gameCounter').textContent = `${index + 1} / ${tournament.games.length}`;
+            document.getElementById('gameMapName').value = game.mapName || '';
+            document.getElementById('prevBtn').style.visibility = index === 0 ? 'hidden' : 'visible';
+            
+            renderGameTable();
+        }
+
+        function renderGameTable() {
+            const tbody = document.getElementById('gameTable');
+            tbody.innerHTML = tournament.teams.map(team => {
+                const r = team.results[tournament.currentGame];
+                const photoDisplay = team.photo 
+                    ? `<img src="${team.photo}" class="w-10 h-10 rounded-lg object-cover border border-gray-600">`
+                    : `<div class="w-10 h-10 rounded-lg bg-gray-700 flex items-center justify-center text-lg">🏳️</div>`;
+                
+                return `
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-3">
+                                ${photoDisplay}
+                                <span class="font-bold">${team.name}</span>
+                            </div>
+                        </td>
+                        <td class="py-3 px-2">
+                            <input type="number" id="place_${team.id}" min="1" max="${tournament.teams.length}" value="${r.placement || ''}" 
+                                class="input-field w-20 px-2 py-2 rounded text-center font-bold" placeholder="#" oninput="autoCalculate(${team.id})">
+                        </td>
+                        <td class="py-3 px-2">
+                            <input type="number" id="kills_${team.id}" min="0" value="${r.kills || ''}" 
+                                class="input-field w-20 px-2 py-2 rounded text-center font-bold" placeholder="0" oninput="autoCalculate(${team.id})">
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <span id="pp_${team.id}" class="text-cyan-400 font-bold font-mono text-lg">-</span>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <span id="kp_${team.id}" class="text-green-400 font-bold font-mono text-lg">-</span>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <span id="tot_${team.id}" class="text-yellow-400 font-bold font-mono text-xl">-</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function autoCalculate(teamId) {
+            const place = parseInt(document.getElementById(`place_${teamId}`).value) || 0;
+            const kills = parseInt(document.getElementById(`kills_${teamId}`).value) || 0;
+            
+            let pp = 0;
+            if (place >= 1 && place <= 16) pp = tournament.placementPoints[place - 1];
+            const kp = kills * tournament.pointsPerKill;
+            const total = pp + kp;
+            
+            const ppEl = document.getElementById(`pp_${teamId}`);
+            const kpEl = document.getElementById(`kp_${teamId}`);
+            const totEl = document.getElementById(`tot_${teamId}`);
+            
+            ppEl.textContent = pp;
+            kpEl.textContent = kp;
+            totEl.textContent = total;
+            
+            ppEl.parentElement.classList.add('auto-calc');
+            kpEl.parentElement.classList.add('auto-calc');
+            totEl.parentElement.classList.add('auto-calc');
+            
+            setTimeout(() => {
+                ppEl.parentElement.classList.remove('auto-calc');
+                kpEl.parentElement.classList.remove('auto-calc');
+                totEl.parentElement.classList.remove('auto-calc');
+            }, 300);
+        }
+
+        function prevGame() {
+            if (tournament.currentGame > 0) loadGame(tournament.currentGame - 1);
+        }
+
+        function saveGame() {
+            const mapName = document.getElementById('gameMapName').value.trim();
+            tournament.games[tournament.currentGame].mapName = mapName;
+            tournament.games[tournament.currentGame].completed = true;
+            
+            tournament.teams.forEach(team => {
+                const place = parseInt(document.getElementById(`place_${team.id}`).value) || 0;
+                const kills = parseInt(document.getElementById(`kills_${team.id}`).value) || 0;
+                let pp = 0;
+                if (place >= 1 && place <= 16) pp = tournament.placementPoints[place - 1];
+                const kp = kills * tournament.pointsPerKill;
+                
+                team.results[tournament.currentGame] = {
+                    placement: place,
+                    kills: kills,
+                    placementPoints: pp,
+                    killPoints: kp,
+                    total: pp + kp
+                };
+            });
+            
+            tournament.teams.forEach(team => {
+                team.totalPoints = team.results.reduce((sum, r) => sum + r.total, 0);
+                team.totalKills = team.results.reduce((sum, r) => sum + r.kills, 0);
+            });
+            
+            if (tournament.currentGame < tournament.games.length - 1) {
+                loadGame(tournament.currentGame + 1);
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('gamesSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('resultTitle').textContent = tournament.name;
+            
+            const tags = document.getElementById('gameTags');
+            tags.innerHTML = tournament.games.map((g, i) => `
+                <span class="px-3 py-1 rounded-full text-xs font-bold border border-current opacity-60">
+                    ${g.mapName || `Game ${i+1}`}
+                </span>
+            `).join('');
+            
+            renderResults();
+            
+            // Auto-save to library
+            if (!tournament.savedToLibrary) {
+                saveToLibrary();
+            }
+        }
+
+        function saveToLibrary() {
+            const resultData = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                name: tournament.name,
+                teams: tournament.teams.length,
+                games: tournament.games.length,
+                style: tournament.currentStyle,
+                data: JSON.parse(JSON.stringify(tournament))
+            };
+            
+            resultLibrary.unshift(resultData);
+            localStorage.setItem('bahdinanResults', JSON.stringify(resultLibrary));
+            tournament.savedToLibrary = true;
+            
+            updateLibraryCount();
+            
+            // Show notification
+            const notice = document.getElementById('autoSaveNotice');
+            notice.classList.remove('hidden');
+            setTimeout(() => notice.classList.add('hidden'), 3000);
+        }
+
+        function saveToLibraryManual() {
+            if (tournament.savedToLibrary) {
+                if (!confirm('This tournament is already saved. Save again as duplicate?')) return;
+            }
+            saveToLibrary();
+            alert('✓ Saved to Library!');
+        }
+
+        function showLibrary() {
+            const modal = document.getElementById('libraryModal');
+            const list = document.getElementById('libraryList');
+            
+            document.getElementById('libraryTotal').textContent = `${resultLibrary.length} tournaments saved`;
+            
+            if (resultLibrary.length === 0) {
+                list.innerHTML = '<div class="text-center text-gray-500 py-12 text-lg">No saved tournaments yet.</div>';
+            } else {
+                list.innerHTML = resultLibrary.map((item, idx) => `
+                    <div class="library-item glass-panel rounded-xl p-4 border border-gray-700 hover:border-yellow-500" onclick="loadFromLibrary(${item.id})">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-lg text-yellow-400 mb-1">${item.name}</h4>
+                                <p class="text-sm text-gray-400">${item.date}</p>
+                                <div class="flex gap-4 mt-2 text-xs">
+                                    <span class="bg-gray-800 px-2 py-1 rounded">${item.teams} Teams</span>
+                                    <span class="bg-gray-800 px-2 py-1 rounded">${item.games} Games</span>
+                                    <span class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded border border-yellow-500/30">Style ${item.style}</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="event.stopPropagation(); deleteFromLibrary(${item.id})" class="btn-danger px-3 py-1 rounded text-sm">🗑️</button>
+                            </div>
+                        </div>
+                        ${item.id === resultLibrary[0].id ? '<div class="mt-2 text-xs text-green-400 saved-badge">✓ Latest Save</div>' : ''}
+                    </div>
+                `).join('');
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeLibrary() {
+            document.getElementById('libraryModal').classList.add('hidden');
+        }
+
+        function loadFromLibrary(id) {
+            const item = resultLibrary.find(r => r.id === id);
+            if (!item) return;
+            
+            if (!confirm('Load this tournament? Current progress will be lost.')) return;
+            
+            // Restore tournament data
+            const saved = item.data;
+            tournament = {
+                name: saved.name,
+                pointsPerKill: saved.pointsPerKill,
+                placementPoints: saved.placementPoints,
+                teams: saved.teams,
+                games: saved.games,
+                currentGame: saved.games.length - 1,
+                currentStyle: item.style,
+                nextTeamId: saved.nextTeamId || saved.teams.length + 1,
+                tempPhoto: null,
+                photoSkipped: false,
+                savedToLibrary: true
+            };
+            
+            closeLibrary();
+            
+            // Show results directly
+            document.getElementById('setupSection').classList.add('hidden');
+            document.getElementById('teamsSection').classList.add('hidden');
+            document.getElementById('gamesSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            
+            changeStyle(item.style);
+            showResults();
+        }
+
+        function deleteFromLibrary(id) {
+            if (!confirm('Delete this saved tournament?')) return;
+            resultLibrary = resultLibrary.filter(r => r.id !== id);
+            localStorage.setItem('bahdinanResults', JSON.stringify(resultLibrary));
+            updateLibraryCount();
+            showLibrary(); // Refresh
+        }
+
+        function clearLibrary() {
+            if (!confirm('Delete ALL saved tournaments? This cannot be undone!')) return;
+            resultLibrary = [];
+            localStorage.removeItem('bahdinanResults');
+            updateLibraryCount();
+            showLibrary();
+        }
+
+        function renderResults() {
+            const sorted = [...tournament.teams].sort((a, b) => {
+                if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+                return b.totalKills - a.totalKills;
+            });
+            
+            document.querySelectorAll('.game-col').forEach((col, i) => {
+                col.style.display = i < tournament.games.length ? '' : 'none';
+            });
+            
+            const podium = document.getElementById('podiumSection');
+            const top3 = sorted.slice(0, 3);
+            const positions = [2, 1, 3];
+            const medals = ['🥈', '🥇', '🥉'];
+            const colors = ['text-gray-300', 'text-yellow-400', 'text-orange-400'];
+            
+            podium.innerHTML = positions.map((pos, idx) => {
+                const team = top3[pos - 1];
+                if (!team) return '';
+                
+                const logoDisplay = team.photo
+                    ? `<img src="${team.photo}" class="top3-logo mx-auto mb-4 ${colors[idx]}" alt="${team.name}">`
+                    : `<div class="top3-placeholder mx-auto mb-4 ${colors[idx]}">🏳️</div>`;
+                
+                return `
+                    <div class="text-center transform ${pos === 1 ? 'scale-110 md:-mt-4' : 'scale-100'}">
+                        <div class="text-6xl mb-2">${medals[idx]}</div>
+                        ${logoDisplay}
+                        <h3 class="text-2xl font-bold orbitron uppercase tracking-wider mb-1 ${colors[idx]}">${team.name}</h3>
+                        <div class="text-5xl font-black orbitron ${colors[idx]}">${team.totalPoints}</div>
+                        <div class="text-sm opacity-80 mt-2 font-semibold">${team.totalKills} KILLS</div>
+                    </div>
+                `;
+            }).join('');
+            
+            const tbody = document.getElementById('resultsBody');
+            tbody.innerHTML = sorted.map((team, idx) => {
+                const rank = idx + 1;
+                let rankBadge = '';
+                if (rank === 1) rankBadge = '<span class="text-yellow-400 font-bold text-2xl">🥇</span>';
+                else if (rank === 2) rankBadge = '<span class="text-gray-300 font-bold text-2xl">🥈</span>';
+                else if (rank === 3) rankBadge = '<span class="text-orange-400 font-bold text-2xl">🥉</span>';
+                else rankBadge = `<span class="font-bold text-xl opacity-60">${rank}</span>`;
+                
+                const photoCell = team.photo
+                    ? `<img src="${team.photo}" class="result-team-logo mx-auto" alt="">`
+                    : `<div class="result-placeholder mx-auto">🏳️</div>`;
+                
+                const gameCells = team.results.map((r, i) => 
+                    `<td class="game-col py-4 text-center font-mono ${i < tournament.games.length ? '' : 'hidden'}">
+                        ${r.total > 0 ? `<div class="font-bold text-lg">${r.total}</div><div class="text-xs opacity-60">${r.kills}K</div>` : '-'}
+                     </td>`
+                ).join('');
+                
+                return `
+                    <tr class="hover:bg-white/10 transition-colors ${rank <= 3 ? 'font-bold bg-white/5' : ''}">
+                        <td class="py-4 pl-4">${rankBadge}</td>
+                        <td class="py-4">
+                            <span class="font-bold text-lg">${team.name}</span>
+                        </td>
+                        <td class="py-4 text-center">
+                            ${photoCell}
+                        </td>
+                        ${gameCells}
+                        <td class="py-4 text-center">
+                            <div class="text-3xl font-black orbitron text-yellow-400">${team.totalPoints}</div>
+                            <div class="text-xs opacity-60 font-semibold">${team.totalKills} KILLS</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function changeStyle(num) {
+            tournament.currentStyle = num;
+            
+            document.querySelectorAll('.style-btn').forEach((btn, i) => {
+                if (i + 1 === num) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            
+            const container = document.getElementById('resultContainer');
+            container.className = `style-${['classic','neon','gold','cyber','royal','matrix','sunset','ocean','lava','ice'][num-1]} rounded-2xl p-8 mb-8 transition-all duration-500 relative overflow-hidden`;
+            
+            const title = document.getElementById('resultTitle');
+            const subtitle = document.getElementById('resultSubtitle');
+            
+            if (num === 3 || num === 10) {
+                title.classList.remove('gradient-text', 'neon-gold');
+                title.style.color = num === 3 ? '#000' : '#1a1a2e';
+                subtitle.style.color = num === 3 ? '#333' : '#4a4a5e';
+            } else if (num === 6) {
+                title.style.color = '#0f0';
+                title.style.fontFamily = 'monospace';
+                subtitle.style.color = '#0f0';
+            } else {
+                title.classList.add('gradient-text', 'neon-gold');
+                title.style.color = '';
+                title.style.fontFamily = '';
+                subtitle.style.color = '';
+            }
+        }
+
+        function exportCSV() {
+            let csv = 'Rank,Team,';
+            tournament.games.forEach((g, i) => csv += `Game${i+1}_Pts,Game${i+1}_Kills,`);
+            csv += 'Total_Points,Total_Kills\n';
+            
+            const sorted = [...tournament.teams].sort((a, b) => b.totalPoints - a.totalPoints);
+            sorted.forEach((team, idx) => {
+                csv += `${idx + 1},${team.name},`;
+                team.results.forEach(r => csv += `${r.total},${r.kills},`);
+                csv += `${team.totalPoints},${team.totalKills}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${tournament.name.replace(/\s+/g, '_')}_Results.csv`;
+            a.click();
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        function newTournament() {
+            location.reload();
+        }
+
+        function resetAll() {
+            if (confirm('Reset everything?')) location.reload();
+        }
+    </script>
+</body>
+</html>
